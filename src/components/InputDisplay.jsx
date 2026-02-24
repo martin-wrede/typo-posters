@@ -20,6 +20,9 @@ const InputDisplay = () => {
         setInputValue(event.target.value);
     };
 
+    const charCount = inputValue.replace(/\s/g, '').length;
+    const totalPrice = charCount * 25;
+
     return (
         <div className="input-display-container">
             <h2>Input Display</h2>
@@ -42,6 +45,11 @@ const InputDisplay = () => {
                         );
                     })}
                 </div>
+                {charCount > 0 && (
+                    <div className="price-calculation">
+                        <p>{charCount} x 25 Euro = <strong>{totalPrice} Euro</strong></p>
+                    </div>
+                )}
             </div>
         </div>
     );
